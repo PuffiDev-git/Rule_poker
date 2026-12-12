@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 4.3)
+project(main)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
+add_subdirectory(vendored/SDL3_mixer EXCLUDE_FROM_ALL)
+add_executable(main WIN32 main.cpp)
+target_link_libraries(main PRIVATE SDL3_mixer::SDL3_mixer SDL3::SDL3)
